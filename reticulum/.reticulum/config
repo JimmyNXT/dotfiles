@@ -17,7 +17,7 @@
   # always-on. This directive is optional and can be removed
   # for brevity.
   
-  enable_transport = False
+  enable_transport = true
   
   
   # By default, the first program to launch the Reticulum
@@ -60,7 +60,7 @@
 # the network. If this option is enabled, Reticulum will
 # collect interface information discovered from the network.
 
-# discover_interfaces = No
+discover_interfaces = Yes
 
 
 # You can configure Reticulum to panic and forcibly close
@@ -118,15 +118,21 @@
     type = AutoInterface
     enabled = Yes
 
-  [[TCP Client Interface 1]]
-    type = TCPClientInterface
-    enabled = yes
-    target_host = 102.207.63.77
-    target_port = 4242
+  # [[TCP Client Interface 1]]
+  #   type = TCPClientInterface
+  #   enabled = yes
+  #   target_host = 102.207.63.77
+  #   target_port = 4242
 
-  [[TCP Client Interface 2]]
+  # [[TCP Client Interface 2]]
+  #   type = TCPClientInterface
+  #   enabled = yes
+  #   target_host = rns.noderage.org
+  #   target_port = 4242
+  
+  [[Minnie Gateway]]
     type = TCPClientInterface
     enabled = yes
-    target_host = rns.noderage.org
+    target_host = 192.168.10.22
     target_port = 4242
 
