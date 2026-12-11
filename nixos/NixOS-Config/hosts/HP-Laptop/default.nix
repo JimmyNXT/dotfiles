@@ -5,6 +5,7 @@
     bluetooth
     boot
     cad
+    claude
     development
     docker
     # drone
@@ -27,10 +28,39 @@
     udisk2
     user
     virt-manager
+    vscode
     wireless
   ];
 
   networking.hostName = "HP-Laptop";
+
+  # Trust the Fortinet CA certificate
+  security.pki.certificateFiles = [
+    ./FG101FTK23009213.crt
+  ];
+
+
+  # Bridge for VMs — slaves enp3s0 into br0 so VMs are on the LAN
+  networking.bridges.br0.interfaces = [ "enp0s31f6" ];
+  networking.interfaces.br0 = {
+    useDHCP = true;
+
+    # ipv4.routes = [
+    #   {
+    #     address = "172.0.0.0";
+    #     prefixLength = 8;
+    #     via = "10.37.12.102";
+    #   }
+    # ];
+  };
+
+  # Don't let NetworkManager manage the enslaved physical interface and vpn interface
+  networking.networkmanager.unmanaged = [
+    "enp0s31f6"
+    "br0"
+    "tun0"
+  ];
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

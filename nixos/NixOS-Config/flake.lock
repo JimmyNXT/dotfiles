@@ -175,15 +175,15 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1783464142,
-        "narHash": "sha256-BTLDqIfqBWSt2/0KtC28dS4SeaVsPuByzxaS5zFFJUE=",
-        "owner": "fotografm",
+        "lastModified": 1792519045,
+        "narHash": "sha256-KX7DmVbGZzpqHiCP7acwQdFY99ar4WoihLl/8tAWmPc=",
+        "owner": "jimmynxt",
         "repo": "reticulum-flake",
-        "rev": "586608d02820e6fc3592c1681304cf8ad0da267a",
+        "rev": "26f8a61f29d5522956abde7e449f935380b86fa4",
         "type": "github"
       },
       "original": {
-        "owner": "fotografm",
+        "owner": "jimmynxt",
         "repo": "reticulum-flake",
         "type": "github"
       }
