@@ -1,5 +1,7 @@
-{ ... }: {
-  home.file."vale.ini" = {
+{ pkgs, ... }: {
+  home.packages = [ pkgs.vale ];
+
+  home.file.".vale.ini" = {
     source = ../../../vale/vale.ini;
     force = true;
   };

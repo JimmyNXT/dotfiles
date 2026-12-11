@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ self, lib, ... }: {
   imports = with self.nixosModules; [
     android-development
     audio
@@ -17,6 +17,7 @@
     neovim
     network
     nix
+    nvidia
     obsidian
     office
     okular
@@ -33,28 +34,35 @@
   networking.hostName = "Dev-PC";
   networking.useNetworkd = true;
 
+  systemd.services.systemd-networkd-wait-online.enable = lib.mkForce false;
+
   # Trust the Fortinet CA certificate
   security.pki.certificateFiles = [
     ./FG101FTK23009213.crt
   ];
 
   # Bridge for VMs — slaves enp3s0 into br0 so VMs are on the LAN
-  networking.bridges.br0.interfaces = [ "enp3s0" ];
+  networking.bridges.br0.interfaces = [ "enp4s0" ];
   networking.interfaces.br0 = {
     useDHCP = true;
 
-    ipv4.routes = [
-      {
-        address = "172.0.0.0";
-        prefixLength = 8;
-        via = "10.37.12.102";
-      }
-    ];
+    # ipv4.routes = [
+    #   {
+    #     address = "172.0.0.0";
+    #     prefixLength = 8;
+    #     via = "10.37.12.102";
+    #   }
+    # ];
   };
+
+  # .local is reserved for mDNS by RFC6762, so systemd-resolved refuses to
+  # forward .local queries to unicast DNS unless a routing domain says to —
+  # our LAN DNS server (172.17.6.1) actually serves real *.local records.
+  systemd.network.networks."40-br0".networkConfig.Domains = "~local";
 
   # Don't let NetworkManager manage the enslaved physical interface
   networking.networkmanager.unmanaged = [
-    "enp3s0"
+    "enp4s0"
     "enp0s20f0u7u3c2"
     "br0"
   ];
@@ -67,6 +75,8 @@
   # networking.defaultGateway = "192.168.1.1";
 
   networking.nameservers = [
+    "172.17.6.1"
+    "172.17.6.8"
     "172.25.40.101"
     "10.37.12.5"
     "1.1.1.1"

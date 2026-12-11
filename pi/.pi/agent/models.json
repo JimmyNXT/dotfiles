@@ -36,7 +36,7 @@
     "LocalHost": {
       "baseUrl": "http://localhost:11434/v1",
       "api": "openai-completions",
-      "apiKey": "ollama",
+      "apiKey": "This-is-my-api-69420",
       "models": [
         {
           "id": "Big",
@@ -56,6 +56,19 @@
           "name": "64k",
           "reasoning": true,
           "contextWindow": 64000,
+          "maxTokens": 32000,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Micro",
+          "name": "32k",
+          "reasoning": true,
+          "contextWindow": 32000,
           "maxTokens": 32000,
           "cost": {
             "input": 0,

@@ -18,6 +18,30 @@ vim.o.number = true
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = 'a'
 
+-- Custom tabline: the default tabline's click-to-drag tab reordering has a
+-- stuck-state bug that triggers when mouse button-release reports get lost
+-- in transit (e.g. relayed through tmux's mouse protocol), causing tabs to
+-- follow the cursor on mere hover. Click-only labels avoid that code path.
+function _G.custom_tabline()
+  local s = ''
+  for i = 1, vim.fn.tabpagenr('$') do
+    local winnr = vim.fn.tabpagewinnr(i)
+    local bufnr = vim.fn.tabpagebuflist(i)[winnr]
+    local bufname = vim.fn.bufname(bufnr)
+    local modified = vim.fn.getbufvar(bufnr, '&modified') == 1
+
+    s = s .. '%' .. i .. 'T'
+    s = s .. (i == vim.fn.tabpagenr() and '%#TabLineSel#' or '%#TabLine#')
+    s = s .. ' ' .. i .. ' '
+    s = s .. (bufname ~= '' and vim.fn.fnamemodify(bufname, ':t') or '[No Name]')
+    s = s .. (modified and ' +' or '') .. ' '
+  end
+  s = s .. '%#TabLineFill#%T'
+  return s
+end
+
+vim.o.tabline = '%!v:lua.custom_tabline()'
+
 -- Don't show the mode, since it's already in the status line
 vim.o.showmode = false
 
